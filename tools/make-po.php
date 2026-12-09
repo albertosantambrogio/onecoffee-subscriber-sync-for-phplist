@@ -7,7 +7,7 @@ $strings[] = array('msgid' => 'Subscribes new WordPress users to a phpList list 
 $it = include $tr;
 $esc = function ($s) { return '"' . addcslashes($s, "\\\"\n\t") . '"'; };
 $head = function ($lang) {
-	$h = "Project-Id-Version: OneCoffee Subscriber Sync for phpList 0.1.0\nReport-Msgid-Bugs-To: https://github.com/albertosantambrogio/subscriber-sync-for-phplist/issues\nPOT-Creation-Date: " . gmdate('Y-m-d H:i+0000') . "\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: onecoffee-subscriber-sync-for-phplist\n";
+	$h = "Project-Id-Version: OneCoffee Subscriber Sync for phpList 0.1.0\nReport-Msgid-Bugs-To: https://github.com/albertosantambrogio/onecoffee-subscriber-sync-for-phplist/issues\nPOT-Creation-Date: " . gmdate('Y-m-d H:i+0000') . "\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Domain: onecoffee-subscriber-sync-for-phplist\n";
 	if ($lang) { $h .= "PO-Revision-Date: " . gmdate('Y-m-d H:i+0000') . "\nLanguage: $lang\nPlural-Forms: nplurals=2; plural=(n != 1);\n"; }
 	return $h;
 };

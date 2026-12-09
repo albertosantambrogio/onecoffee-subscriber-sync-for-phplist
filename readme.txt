@@ -88,7 +88,7 @@ phpList and sent only to the endpoint URL configured by the administrator.
 
 == Development ==
 
-Source code and issue tracker: https://github.com/albertosantambrogio/subscriber-sync-for-phplist
+Source code and issue tracker: https://github.com/albertosantambrogio/onecoffee-subscriber-sync-for-phplist
 
 == Changelog ==
 

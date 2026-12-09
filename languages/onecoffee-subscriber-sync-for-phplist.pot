@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: OneCoffee Subscriber Sync for phpList 0.1.0\n"
-"Report-Msgid-Bugs-To: https://github.com/albertosantambrogio/subscriber-sync-for-phplist/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/albertosantambrogio/onecoffee-subscriber-sync-for-phplist/issues\n"
 "POT-Creation-Date: 2026-12-09 10:02+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
