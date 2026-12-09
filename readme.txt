@@ -1,4 +1,4 @@
-=== Subscriber Sync for phpList ===
+=== OneCoffee Subscriber Sync for phpList ===
 Contributors: qiqqio
 Tags: phplist, newsletter, subscribers, registration, mailing list
 Requires at least: 6.2
@@ -12,7 +12,7 @@ Automatically subscribe new WordPress users to a phpList list, and get notified 
 
 == Description ==
 
-Subscriber Sync for phpList adds every new WordPress user (from any registration
+OneCoffee Subscriber Sync for phpList adds every new WordPress user (from any registration
 form: native, Gravity Forms User Registration, WooCommerce…) to a phpList list,
 including private lists that are not shown on public subscribe pages.
 

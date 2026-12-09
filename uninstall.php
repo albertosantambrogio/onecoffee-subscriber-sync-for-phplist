@@ -3,7 +3,7 @@
  * Uninstall: remove the table, the options and the cron events.
  * Subscribers already in phpList are not touched.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;

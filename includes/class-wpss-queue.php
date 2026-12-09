@@ -3,7 +3,7 @@
  * From user_register to phpList: enqueue, decide, build the payload, send,
  * retry.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -110,7 +110,7 @@ class WPSS_Queue {
 		if ( '' === $raw ) {
 			$user = get_userdata( (int) $job['user_id'] );
 			if ( ! $user ) {
-				self::finish( $id, 'skipped', __( 'User no longer exists.', 'subscriber-sync-for-phplist' ) );
+				self::finish( $id, 'skipped', __( 'User no longer exists.', 'onecoffee-subscriber-sync-for-phplist' ) );
 
 				return;
 			}
@@ -138,10 +138,10 @@ class WPSS_Queue {
 			$status = ( isset( $result['body']['status'] ) && 'blacklisted' === $result['body']['status'] ) ? 'blacklisted' : 'subscribed';
 			$note   = '';
 			if ( 'blacklisted' === $status ) {
-				$note = __( 'The address unsubscribed from phpList earlier: not subscribed again.', 'subscriber-sync-for-phplist' );
+				$note = __( 'The address unsubscribed from phpList earlier: not subscribed again.', 'onecoffee-subscriber-sync-for-phplist' );
 			} elseif ( ! empty( $result['body']['ignored_attributes'] ) ) {
 				/* translators: %s: comma-separated attribute names */
-				$note = sprintf( __( 'Attributes ignored by phpList: %s', 'subscriber-sync-for-phplist' ), implode( ', ', array_map( 'strval', (array) $result['body']['ignored_attributes'] ) ) );
+				$note = sprintf( __( 'Attributes ignored by phpList: %s', 'onecoffee-subscriber-sync-for-phplist' ), implode( ', ', array_map( 'strval', (array) $result['body']['ignored_attributes'] ) ) );
 			}
 			self::finish(
 				$id,
@@ -212,19 +212,19 @@ class WPSS_Queue {
 	public static function ineligible_reason( WP_User $user ) {
 		$roles = (array) WPSS_Settings::get( 'roles' );
 		if ( $roles && ! array_intersect( $roles, (array) $user->roles ) ) {
-			$reason = __( 'Role not selected for synchronisation.', 'subscriber-sync-for-phplist' );
+			$reason = __( 'Role not selected for synchronisation.', 'onecoffee-subscriber-sync-for-phplist' );
 		} elseif ( 'all' === WPSS_Settings::get( 'consent_mode' ) ) {
 			$reason = null;
 		} else {
 			$key = (string) WPSS_Settings::get( 'consent_meta_key' );
 			if ( '' === $key ) {
-				$reason = __( 'Consent rule not configured.', 'subscriber-sync-for-phplist' );
+				$reason = __( 'Consent rule not configured.', 'onecoffee-subscriber-sync-for-phplist' );
 			} else {
 				$value  = get_user_meta( $user->ID, $key, true );
 				$expect = (string) WPSS_Settings::get( 'consent_meta_value' );
 				$reason = ( is_scalar( $value ) && (string) $value === $expect ) ? null
 					/* translators: %s: user meta key */
-					: sprintf( __( 'No consent (user meta "%s" does not match).', 'subscriber-sync-for-phplist' ), $key );
+					: sprintf( __( 'No consent (user meta "%s" does not match).', 'onecoffee-subscriber-sync-for-phplist' ), $key );
 			}
 		}
 
@@ -239,7 +239,7 @@ class WPSS_Queue {
 			return null;
 		}
 
-		return null !== $reason ? $reason : __( 'Excluded by the wpss_should_subscribe filter.', 'subscriber-sync-for-phplist' );
+		return null !== $reason ? $reason : __( 'Excluded by the wpss_should_subscribe filter.', 'onecoffee-subscriber-sync-for-phplist' );
 	}
 
 	/**

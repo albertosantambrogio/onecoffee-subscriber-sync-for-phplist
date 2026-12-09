@@ -2,7 +2,7 @@
 /**
  * Settings → phpList Sync: connection, subscription rules, notifications, log.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -36,8 +36,8 @@ class WPSS_Admin {
 	 */
 	public static function menu() {
 		add_options_page(
-			__( 'phpList Sync', 'subscriber-sync-for-phplist' ),
-			__( 'phpList Sync', 'subscriber-sync-for-phplist' ),
+			__( 'phpList Sync', 'onecoffee-subscriber-sync-for-phplist' ),
+			__( 'phpList Sync', 'onecoffee-subscriber-sync-for-phplist' ),
 			self::CAP,
 			self::PAGE,
 			array( __CLASS__, 'render' )
@@ -51,7 +51,7 @@ class WPSS_Admin {
 	 * @return array
 	 */
 	public static function action_links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'subscriber-sync-for-phplist' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'onecoffee-subscriber-sync-for-phplist' ) . '</a>' );
 
 		return $links;
 	}
@@ -67,7 +67,7 @@ class WPSS_Admin {
 		echo '<div class="notice notice-info"><p>' . wp_kses_post(
 			sprintf(
 				/* translators: %s: settings URL */
-				__( 'Subscriber Sync for phpList is not connected yet. <a href="%s">Configure it</a>.', 'subscriber-sync-for-phplist' ),
+				__( 'OneCoffee Subscriber Sync for phpList is not connected yet. <a href="%s">Configure it</a>.', 'onecoffee-subscriber-sync-for-phplist' ),
 				esc_url( self::url() )
 			)
 		) . '</p></div>';
@@ -93,7 +93,7 @@ class WPSS_Admin {
 	 */
 	private static function guard( $action ) {
 		if ( ! current_user_can( self::CAP ) ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'subscriber-sync-for-phplist' ), 403 );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'onecoffee-subscriber-sync-for-phplist' ), 403 );
 		}
 		check_admin_referer( 'wpss_' . $action );
 	}
@@ -280,15 +280,15 @@ class WPSS_Admin {
 			return;
 		}
 		$tabs = array(
-			'connection'    => __( 'Connection', 'subscriber-sync-for-phplist' ),
-			'subscription'  => __( 'Subscription', 'subscriber-sync-for-phplist' ),
-			'notifications' => __( 'Notifications', 'subscriber-sync-for-phplist' ),
-			'log'           => __( 'Log', 'subscriber-sync-for-phplist' ),
+			'connection'    => __( 'Connection', 'onecoffee-subscriber-sync-for-phplist' ),
+			'subscription'  => __( 'Subscription', 'onecoffee-subscriber-sync-for-phplist' ),
+			'notifications' => __( 'Notifications', 'onecoffee-subscriber-sync-for-phplist' ),
+			'log'           => __( 'Log', 'onecoffee-subscriber-sync-for-phplist' ),
 		);
 		$tab  = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'connection'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$tab  = isset( $tabs[ $tab ] ) ? $tab : 'connection';
 
-		echo '<div class="wrap"><h1>' . esc_html__( 'Subscriber Sync for phpList', 'subscriber-sync-for-phplist' ) . '</h1>';
+		echo '<div class="wrap"><h1>' . esc_html__( 'OneCoffee Subscriber Sync for phpList', 'onecoffee-subscriber-sync-for-phplist' ) . '</h1>';
 		self::render_message();
 		echo '<nav class="nav-tab-wrapper">';
 		foreach ( $tabs as $id => $label ) {
@@ -307,21 +307,21 @@ class WPSS_Admin {
 		$err = isset( $_GET['wpss_err'] ) ? sanitize_text_field( wp_unslash( $_GET['wpss_err'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$n   = isset( $_GET['wpss_n'] ) ? absint( $_GET['wpss_n'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$map = array(
-			'saved'               => array( 'success', __( 'Settings saved.', 'subscriber-sync-for-phplist' ) ),
-			'saved_ping_ok'       => array( 'success', __( 'Settings saved. Connection to phpList OK.', 'subscriber-sync-for-phplist' ) ),
+			'saved'               => array( 'success', __( 'Settings saved.', 'onecoffee-subscriber-sync-for-phplist' ) ),
+			'saved_ping_ok'       => array( 'success', __( 'Settings saved. Connection to phpList OK.', 'onecoffee-subscriber-sync-for-phplist' ) ),
 			/* translators: %s: error message */
-			'saved_ping_fail'     => array( 'error', sprintf( __( 'Settings saved, but the connection test failed: %s', 'subscriber-sync-for-phplist' ), $err ) ),
-			'ping_ok'             => array( 'success', __( 'Connection to phpList OK.', 'subscriber-sync-for-phplist' ) ),
+			'saved_ping_fail'     => array( 'error', sprintf( __( 'Settings saved, but the connection test failed: %s', 'onecoffee-subscriber-sync-for-phplist' ), $err ) ),
+			'ping_ok'             => array( 'success', __( 'Connection to phpList OK.', 'onecoffee-subscriber-sync-for-phplist' ) ),
 			/* translators: %s: error message */
-			'ping_fail'           => array( 'error', sprintf( __( 'Connection test failed: %s', 'subscriber-sync-for-phplist' ), $err ) ),
-			'bad_secret'          => array( 'error', __( 'The secret must be the hexadecimal string shown by phpList. Nothing was saved.', 'subscriber-sync-for-phplist' ) ),
+			'ping_fail'           => array( 'error', sprintf( __( 'Connection test failed: %s', 'onecoffee-subscriber-sync-for-phplist' ), $err ) ),
+			'bad_secret'          => array( 'error', __( 'The secret must be the hexadecimal string shown by phpList. Nothing was saved.', 'onecoffee-subscriber-sync-for-phplist' ) ),
 			/* translators: %d: number of jobs */
-			'run'                 => array( 'success', sprintf( _n( '%d job processed.', '%d jobs processed.', $n, 'subscriber-sync-for-phplist' ), $n ) ),
-			'retried'             => array( 'success', __( 'Job processed again.', 'subscriber-sync-for-phplist' ) ),
-			'mail_ok'             => array( 'success', __( 'Test e-mail sent.', 'subscriber-sync-for-phplist' ) ),
-			'mail_fail'           => array( 'error', __( 'The test e-mail could not be sent: check the recipients and the site mail configuration.', 'subscriber-sync-for-phplist' ) ),
-			'saved_no_recipients' => array( 'warning', __( 'Settings saved, but there is no valid recipient: no notification will be sent.', 'subscriber-sync-for-phplist' ) ),
-			'error'               => array( 'error', __( 'Something went wrong.', 'subscriber-sync-for-phplist' ) ),
+			'run'                 => array( 'success', sprintf( _n( '%d job processed.', '%d jobs processed.', $n, 'onecoffee-subscriber-sync-for-phplist' ), $n ) ),
+			'retried'             => array( 'success', __( 'Job processed again.', 'onecoffee-subscriber-sync-for-phplist' ) ),
+			'mail_ok'             => array( 'success', __( 'Test e-mail sent.', 'onecoffee-subscriber-sync-for-phplist' ) ),
+			'mail_fail'           => array( 'error', __( 'The test e-mail could not be sent: check the recipients and the site mail configuration.', 'onecoffee-subscriber-sync-for-phplist' ) ),
+			'saved_no_recipients' => array( 'warning', __( 'Settings saved, but there is no valid recipient: no notification will be sent.', 'onecoffee-subscriber-sync-for-phplist' ) ),
+			'error'               => array( 'error', __( 'Something went wrong.', 'onecoffee-subscriber-sync-for-phplist' ) ),
 		);
 		if ( isset( $map[ $msg ] ) ) {
 			printf( '<div class="notice notice-%s is-dismissible"><p>%s</p></div>', esc_attr( $map[ $msg ][0] ), esc_html( $map[ $msg ][1] ) );
@@ -350,50 +350,50 @@ class WPSS_Admin {
 		$s     = WPSS_Settings::all();
 		$cache = get_option( WPSS_Settings::PING_CACHE, array() );
 
-		echo '<p>' . esc_html__( 'Create a key for this site in phpList (Subscribers → WordPress sync keys, provided by the WP Subscriber Sync plugin for phpList) and paste the values here.', 'subscriber-sync-for-phplist' ) . '</p>';
+		echo '<p>' . esc_html__( 'Create a key for this site in phpList (Subscribers → WordPress sync keys, provided by the WP Subscriber Sync plugin for phpList) and paste the values here.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		self::form_open( 'save', 'connection' );
 		echo '<table class="form-table" role="presentation">';
-		echo '<tr><th scope="row"><label for="wpss-url">' . esc_html__( 'Endpoint URL', 'subscriber-sync-for-phplist' ) . '</label></th><td>'
+		echo '<tr><th scope="row"><label for="wpss-url">' . esc_html__( 'Endpoint URL', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td>'
 			. '<input type="url" class="large-text code" id="wpss-url" name="endpoint_url" value="' . esc_attr( $s['endpoint_url'] ) . '" placeholder="https://example.org/lists/?pi=WpSubscriberSync&amp;p=endpoint">';
 		if ( '' !== $s['endpoint_url'] && 0 !== strpos( $s['endpoint_url'], 'https://' ) ) {
-			echo '<p class="description" style="color:#b32d2e">' . esc_html__( 'The address is not HTTPS: phpList refuses plain HTTP unless explicitly allowed for development.', 'subscriber-sync-for-phplist' ) . '</p>';
+			echo '<p class="description" style="color:#b32d2e">' . esc_html__( 'The address is not HTTPS: phpList refuses plain HTTP unless explicitly allowed for development.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		}
 		echo '</td></tr>';
-		echo '<tr><th scope="row"><label for="wpss-key">' . esc_html__( 'Key ID', 'subscriber-sync-for-phplist' ) . '</label></th><td>'
+		echo '<tr><th scope="row"><label for="wpss-key">' . esc_html__( 'Key ID', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td>'
 			. '<input type="text" class="regular-text code" id="wpss-key" name="key_id" value="' . esc_attr( $s['key_id'] ) . '" placeholder="wpss_…" autocomplete="off"></td></tr>';
-		echo '<tr><th scope="row"><label for="wpss-secret">' . esc_html__( 'Secret', 'subscriber-sync-for-phplist' ) . '</label></th><td>';
+		echo '<tr><th scope="row"><label for="wpss-secret">' . esc_html__( 'Secret', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td>';
 		if ( WPSS_Settings::secret_is_constant() ) {
-			echo '<p>' . esc_html__( 'Defined in wp-config.php (WPSS_SECRET).', 'subscriber-sync-for-phplist' ) . '</p>';
+			echo '<p>' . esc_html__( 'Defined in wp-config.php (WPSS_SECRET).', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		} else {
 			$has = '' !== WPSS_Settings::secret();
-			echo '<input type="password" class="regular-text code" id="wpss-secret" name="secret" value="" autocomplete="new-password" placeholder="' . esc_attr( $has ? __( 'saved — leave empty to keep it', 'subscriber-sync-for-phplist' ) : '' ) . '">';
-			echo '<p class="description">' . esc_html__( 'Stored in the database. To keep it out of the database, define WPSS_SECRET in wp-config.php instead.', 'subscriber-sync-for-phplist' ) . '</p>';
+			echo '<input type="password" class="regular-text code" id="wpss-secret" name="secret" value="" autocomplete="new-password" placeholder="' . esc_attr( $has ? __( 'saved — leave empty to keep it', 'onecoffee-subscriber-sync-for-phplist' ) : '' ) . '">';
+			echo '<p class="description">' . esc_html__( 'Stored in the database. To keep it out of the database, define WPSS_SECRET in wp-config.php instead.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		}
 		echo '</td></tr></table>';
-		submit_button( __( 'Save and test', 'subscriber-sync-for-phplist' ) );
+		submit_button( __( 'Save and test', 'onecoffee-subscriber-sync-for-phplist' ) );
 		echo '</form>';
 
 		if ( WPSS_Settings::is_configured() ) {
 			self::form_open( 'ping' );
-			submit_button( __( 'Test connection', 'subscriber-sync-for-phplist' ), 'secondary', 'submit', false );
+			submit_button( __( 'Test connection', 'onecoffee-subscriber-sync-for-phplist' ), 'secondary', 'submit', false );
 			echo '</form>';
 		}
 
 		if ( is_array( $cache ) && ! empty( $cache['time'] ) ) {
-			echo '<h2>' . esc_html__( 'Last successful test', 'subscriber-sync-for-phplist' ) . '</h2><table class="widefat striped" style="max-width:800px"><tbody>';
-			echo '<tr><th>' . esc_html__( 'When', 'subscriber-sync-for-phplist' ) . '</th><td>' . esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $cache['time'] ) ) . '</td></tr>';
-			echo '<tr><th>' . esc_html__( 'Server', 'subscriber-sync-for-phplist' ) . '</th><td>' . esc_html( $cache['server'] ) . '</td></tr>';
-			echo '<tr><th>' . esc_html__( 'New subscribers are', 'subscriber-sync-for-phplist' ) . '</th><td>' . esc_html( 'confirmed' === $cache['confirm_policy'] ? __( 'confirmed immediately', 'subscriber-sync-for-phplist' ) : __( 'left unconfirmed', 'subscriber-sync-for-phplist' ) ) . ' <span class="description">' . esc_html__( '(decided in phpList)', 'subscriber-sync-for-phplist' ) . '</span></td></tr>';
+			echo '<h2>' . esc_html__( 'Last successful test', 'onecoffee-subscriber-sync-for-phplist' ) . '</h2><table class="widefat striped" style="max-width:800px"><tbody>';
+			echo '<tr><th>' . esc_html__( 'When', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>' . esc_html( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), (int) $cache['time'] ) ) . '</td></tr>';
+			echo '<tr><th>' . esc_html__( 'Server', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>' . esc_html( $cache['server'] ) . '</td></tr>';
+			echo '<tr><th>' . esc_html__( 'New subscribers are', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>' . esc_html( 'confirmed' === $cache['confirm_policy'] ? __( 'confirmed immediately', 'onecoffee-subscriber-sync-for-phplist' ) : __( 'left unconfirmed', 'onecoffee-subscriber-sync-for-phplist' ) ) . ' <span class="description">' . esc_html__( '(decided in phpList)', 'onecoffee-subscriber-sync-for-phplist' ) . '</span></td></tr>';
 			$lists = array();
 			foreach ( $cache['lists'] as $l ) {
-				$lists[] = esc_html( $l['name'] ) . ' <code>#' . (int) $l['id'] . '</code>' . ( ! empty( $l['default'] ) ? ' <em>' . esc_html__( 'default', 'subscriber-sync-for-phplist' ) . '</em>' : '' );
+				$lists[] = esc_html( $l['name'] ) . ' <code>#' . (int) $l['id'] . '</code>' . ( ! empty( $l['default'] ) ? ' <em>' . esc_html__( 'default', 'onecoffee-subscriber-sync-for-phplist' ) . '</em>' : '' );
 			}
-			echo '<tr><th>' . esc_html__( 'Lists', 'subscriber-sync-for-phplist' ) . '</th><td>' . ( $lists ? implode( '<br>', $lists ) : '—' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			echo '<tr><th>' . esc_html__( 'Lists', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>' . ( $lists ? implode( '<br>', $lists ) : '—' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			$attrs = array();
 			foreach ( $cache['attributes'] as $a ) {
 				$attrs[] = esc_html( $a['name'] ) . ' <span class="description">(' . esc_html( $a['type'] ) . ')</span>';
 			}
-			echo '<tr><th>' . esc_html__( 'Attributes', 'subscriber-sync-for-phplist' ) . '</th><td>' . ( $attrs ? implode( '<br>', $attrs ) : '—' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+			echo '<tr><th>' . esc_html__( 'Attributes', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>' . ( $attrs ? implode( '<br>', $attrs ) : '—' ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
 			echo '</tbody></table>';
 		}
 	}
@@ -411,42 +411,42 @@ class WPSS_Admin {
 		echo '<table class="form-table" role="presentation">';
 
 		// List.
-		echo '<tr><th scope="row"><label for="wpss-list">' . esc_html__( 'phpList list', 'subscriber-sync-for-phplist' ) . '</label></th><td>';
+		echo '<tr><th scope="row"><label for="wpss-list">' . esc_html__( 'phpList list', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td>';
 		if ( $lists ) {
-			echo '<select id="wpss-list" name="list_id"><option value="0">' . esc_html__( 'Default list(s) of the key', 'subscriber-sync-for-phplist' ) . '</option>';
+			echo '<select id="wpss-list" name="list_id"><option value="0">' . esc_html__( 'Default list(s) of the key', 'onecoffee-subscriber-sync-for-phplist' ) . '</option>';
 			foreach ( $lists as $l ) {
 				printf( '<option value="%d"%s>%s (#%d)</option>', (int) $l['id'], selected( (int) $s['list_id'], (int) $l['id'], false ), esc_html( $l['name'] ), (int) $l['id'] );
 			}
 			echo '</select>';
 		} else {
-			echo '<input type="number" min="0" id="wpss-list" name="list_id" value="' . (int) $s['list_id'] . '"> <p class="description">' . esc_html__( 'Test the connection to choose from the lists allowed for this site. 0 = default list(s) of the key.', 'subscriber-sync-for-phplist' ) . '</p>';
+			echo '<input type="number" min="0" id="wpss-list" name="list_id" value="' . (int) $s['list_id'] . '"> <p class="description">' . esc_html__( 'Test the connection to choose from the lists allowed for this site. 0 = default list(s) of the key.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		}
 		echo '</td></tr>';
 
 		// Roles.
-		echo '<tr><th scope="row">' . esc_html__( 'Roles', 'subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
+		echo '<tr><th scope="row">' . esc_html__( 'Roles', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
 		foreach ( wp_roles()->get_names() as $role => $name ) {
 			printf( '<label><input type="checkbox" name="roles[]" value="%s"%s> %s</label><br>', esc_attr( $role ), checked( in_array( $role, (array) $s['roles'], true ), true, false ), esc_html( translate_user_role( $name ) ) );
 		}
-		echo '<p class="description">' . esc_html__( 'Only new users with one of these roles are subscribed. None selected = every role.', 'subscriber-sync-for-phplist' ) . '</p></fieldset></td></tr>';
+		echo '<p class="description">' . esc_html__( 'Only new users with one of these roles are subscribed. None selected = every role.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p></fieldset></td></tr>';
 
 		// Consent.
-		echo '<tr><th scope="row">' . esc_html__( 'Consent', 'subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
-		printf( '<label><input type="radio" name="consent_mode" value="all"%s> %s</label><br>', checked( $s['consent_mode'], 'all', false ), esc_html__( 'Subscribe every new user (consent is collected at registration, e.g. a mandatory checkbox)', 'subscriber-sync-for-phplist' ) );
-		printf( '<label><input type="radio" name="consent_mode" value="meta"%s> %s</label><br>', checked( $s['consent_mode'], 'meta', false ), esc_html__( 'Only if a user meta field has a given value', 'subscriber-sync-for-phplist' ) );
+		echo '<tr><th scope="row">' . esc_html__( 'Consent', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
+		printf( '<label><input type="radio" name="consent_mode" value="all"%s> %s</label><br>', checked( $s['consent_mode'], 'all', false ), esc_html__( 'Subscribe every new user (consent is collected at registration, e.g. a mandatory checkbox)', 'onecoffee-subscriber-sync-for-phplist' ) );
+		printf( '<label><input type="radio" name="consent_mode" value="meta"%s> %s</label><br>', checked( $s['consent_mode'], 'meta', false ), esc_html__( 'Only if a user meta field has a given value', 'onecoffee-subscriber-sync-for-phplist' ) );
 		printf(
 			'<p style="margin:6px 0 0 24px"><label>%s <input type="text" class="regular-text code" name="consent_meta_key" value="%s" placeholder="newsletter_consent"></label> <label>%s <input type="text" class="small-text code" name="consent_meta_value" value="%s"></label></p>',
-			esc_html__( 'Meta key', 'subscriber-sync-for-phplist' ),
+			esc_html__( 'Meta key', 'onecoffee-subscriber-sync-for-phplist' ),
 			esc_attr( $s['consent_meta_key'] ),
-			esc_html__( 'equals', 'subscriber-sync-for-phplist' ),
+			esc_html__( 'equals', 'onecoffee-subscriber-sync-for-phplist' ),
 			esc_attr( $s['consent_meta_value'] )
 		);
-		echo '<p class="description">' . esc_html__( 'With Gravity Forms User Registration, map the consent field to a user meta in the registration feed and use that key here.', 'subscriber-sync-for-phplist' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'With Gravity Forms User Registration, map the consent field to a user meta in the registration feed and use that key here.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		echo '</fieldset></td></tr>';
 
 		// Mapping.
-		echo '<tr><th scope="row">' . esc_html__( 'Fields', 'subscriber-sync-for-phplist' ) . '</th><td>';
-		echo '<p class="description">' . esc_html__( 'The e-mail address is always sent. Choose what else to copy into phpList attributes. For a user meta field, type its key (e.g. meta:profession).', 'subscriber-sync-for-phplist' ) . '</p>';
+		echo '<tr><th scope="row">' . esc_html__( 'Fields', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>';
+		echo '<p class="description">' . esc_html__( 'The e-mail address is always sent. Choose what else to copy into phpList attributes. For a user meta field, type its key (e.g. meta:profession).', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 		echo '<datalist id="wpss-sources">';
 		foreach ( self::SOURCES as $src ) {
 			echo '<option value="' . esc_attr( $src ) . '">';
@@ -456,7 +456,7 @@ class WPSS_Admin {
 			echo '<option value="' . esc_attr( $a['name'] ) . '">';
 		}
 		echo '</datalist>';
-		echo '<table class="widefat" style="max-width:700px;margin-top:8px"><thead><tr><th>' . esc_html__( 'WordPress', 'subscriber-sync-for-phplist' ) . '</th><th>' . esc_html__( 'phpList attribute', 'subscriber-sync-for-phplist' ) . '</th></tr></thead><tbody>';
+		echo '<table class="widefat" style="max-width:700px;margin-top:8px"><thead><tr><th>' . esc_html__( 'WordPress', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><th>' . esc_html__( 'phpList attribute', 'onecoffee-subscriber-sync-for-phplist' ) . '</th></tr></thead><tbody>';
 		$rows = (array) $s['mapping'];
 		$rows = array_merge( $rows, array_fill( 0, 3, array( 'source' => '', 'attribute' => '' ) ) );
 		foreach ( $rows as $row ) {
@@ -466,9 +466,9 @@ class WPSS_Admin {
 				esc_attr( $row['attribute'] )
 			);
 		}
-		echo '</tbody></table><p class="description">' . esc_html__( 'Empty rows are ignored; save to get more empty rows.', 'subscriber-sync-for-phplist' ) . '</p></td></tr>';
+		echo '</tbody></table><p class="description">' . esc_html__( 'Empty rows are ignored; save to get more empty rows.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p></td></tr>';
 
-		echo '<tr><th scope="row"><label for="wpss-retention">' . esc_html__( 'Keep the log for', 'subscriber-sync-for-phplist' ) . '</label></th><td><input type="number" min="1" max="3650" class="small-text" id="wpss-retention" name="retention_days" value="' . (int) $s['retention_days'] . '"> ' . esc_html__( 'days', 'subscriber-sync-for-phplist' ) . '</td></tr>';
+		echo '<tr><th scope="row"><label for="wpss-retention">' . esc_html__( 'Keep the log for', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td><input type="number" min="1" max="3650" class="small-text" id="wpss-retention" name="retention_days" value="' . (int) $s['retention_days'] . '"> ' . esc_html__( 'days', 'onecoffee-subscriber-sync-for-phplist' ) . '</td></tr>';
 		echo '</table>';
 		submit_button();
 		echo '</form>';
@@ -484,28 +484,28 @@ class WPSS_Admin {
 
 		self::form_open( 'save', 'notifications' );
 		echo '<table class="form-table" role="presentation">';
-		printf( '<tr><th scope="row">%s</th><td><label><input type="checkbox" name="notify_enabled" value="1"%s> %s</label></td></tr>', esc_html__( 'Send subscription notifications', 'subscriber-sync-for-phplist' ), checked( $s['notify_enabled'], true, false ), esc_html__( 'Enabled', 'subscriber-sync-for-phplist' ) );
+		printf( '<tr><th scope="row">%s</th><td><label><input type="checkbox" name="notify_enabled" value="1"%s> %s</label></td></tr>', esc_html__( 'Send subscription notifications', 'onecoffee-subscriber-sync-for-phplist' ), checked( $s['notify_enabled'], true, false ), esc_html__( 'Enabled', 'onecoffee-subscriber-sync-for-phplist' ) );
 
 		$freqs = array(
-			'each'    => __( 'For every subscription', 'subscriber-sync-for-phplist' ),
-			'daily'   => __( 'Daily summary', 'subscriber-sync-for-phplist' ),
-			'weekly'  => __( 'Weekly summary (Monday)', 'subscriber-sync-for-phplist' ),
-			'monthly' => __( 'Monthly summary (1st of the month)', 'subscriber-sync-for-phplist' ),
+			'each'    => __( 'For every subscription', 'onecoffee-subscriber-sync-for-phplist' ),
+			'daily'   => __( 'Daily summary', 'onecoffee-subscriber-sync-for-phplist' ),
+			'weekly'  => __( 'Weekly summary (Monday)', 'onecoffee-subscriber-sync-for-phplist' ),
+			'monthly' => __( 'Monthly summary (1st of the month)', 'onecoffee-subscriber-sync-for-phplist' ),
 		);
-		echo '<tr><th scope="row">' . esc_html__( 'Frequency', 'subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
+		echo '<tr><th scope="row">' . esc_html__( 'Frequency', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
 		foreach ( $freqs as $val => $label ) {
 			printf( '<label><input type="radio" name="notify_frequency" value="%s"%s> %s</label><br>', esc_attr( $val ), checked( $s['notify_frequency'], $val, false ), esc_html( $label ) );
 		}
-		echo '<p>' . esc_html__( 'Summaries are sent at or after', 'subscriber-sync-for-phplist' ) . ' <select name="notify_hour">';
+		echo '<p>' . esc_html__( 'Summaries are sent at or after', 'onecoffee-subscriber-sync-for-phplist' ) . ' <select name="notify_hour">';
 		for ( $h = 0; $h < 24; $h++ ) {
 			printf( '<option value="%d"%s>%02d:00</option>', (int) $h, selected( (int) $s['notify_hour'], $h, false ), (int) $h );
 		}
-		echo '</select> <span class="description">' . esc_html__( '(site time zone; WP-Cron needs visits or a system cron)', 'subscriber-sync-for-phplist' ) . '</span></p>';
+		echo '</select> <span class="description">' . esc_html__( '(site time zone; WP-Cron needs visits or a system cron)', 'onecoffee-subscriber-sync-for-phplist' ) . '</span></p>';
 		echo '</fieldset></td></tr>';
 
-		echo '<tr><th scope="row"><label for="wpss-rcpt">' . esc_html__( 'Recipients', 'subscriber-sync-for-phplist' ) . '</label></th><td><input type="text" class="large-text" id="wpss-rcpt" name="notify_recipients" value="' . esc_attr( $s['notify_recipients'] ) . '" placeholder="' . esc_attr( get_option( 'admin_email' ) ) . '"><p class="description">' . esc_html__( 'Separate several addresses with commas.', 'subscriber-sync-for-phplist' ) . '</p></td></tr>';
-		echo '<tr><th scope="row"><label for="wpss-subj">' . esc_html__( 'Subject', 'subscriber-sync-for-phplist' ) . '</label></th><td><input type="text" class="large-text" id="wpss-subj" name="notify_subject" value="' . esc_attr( $subject ) . '"></td></tr>';
-		echo '<tr><th scope="row">' . esc_html__( 'Message', 'subscriber-sync-for-phplist' ) . '</th><td>';
+		echo '<tr><th scope="row"><label for="wpss-rcpt">' . esc_html__( 'Recipients', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td><input type="text" class="large-text" id="wpss-rcpt" name="notify_recipients" value="' . esc_attr( $s['notify_recipients'] ) . '" placeholder="' . esc_attr( get_option( 'admin_email' ) ) . '"><p class="description">' . esc_html__( 'Separate several addresses with commas.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p></td></tr>';
+		echo '<tr><th scope="row"><label for="wpss-subj">' . esc_html__( 'Subject', 'onecoffee-subscriber-sync-for-phplist' ) . '</label></th><td><input type="text" class="large-text" id="wpss-subj" name="notify_subject" value="' . esc_attr( $subject ) . '"></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Message', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td>';
 		wp_editor(
 			$body,
 			'wpss_notify_body',
@@ -516,20 +516,20 @@ class WPSS_Admin {
 			)
 		);
 		echo '<p class="description">' . wp_kses_post(
-			__( 'Placeholders: <code>{site_name}</code>, <code>{site_url}</code>, <code>{period}</code>, <code>{count}</code>.<br>Table of new subscribers: <code>[wpss_new_subscribers columns="date,email,first_name,last_name"]</code>. Columns: <code>date</code>, <code>email</code>, <code>user_login</code>, <code>display_name</code>, <code>first_name</code>, <code>last_name</code>, <code>role</code>, <code>status</code>, <code>meta:your_key</code>. Optional <code>status="subscribed"</code> (or <code>blacklisted</code>, <code>failed</code>, <code>all</code>).', 'subscriber-sync-for-phplist' )
+			__( 'Placeholders: <code>{site_name}</code>, <code>{site_url}</code>, <code>{period}</code>, <code>{count}</code>.<br>Table of new subscribers: <code>[wpss_new_subscribers columns="date,email,first_name,last_name"]</code>. Columns: <code>date</code>, <code>email</code>, <code>user_login</code>, <code>display_name</code>, <code>first_name</code>, <code>last_name</code>, <code>role</code>, <code>status</code>, <code>meta:your_key</code>. Optional <code>status="subscribed"</code> (or <code>blacklisted</code>, <code>failed</code>, <code>all</code>).', 'onecoffee-subscriber-sync-for-phplist' )
 		) . '</p></td></tr>';
 
-		printf( '<tr><th scope="row">%s</th><td><label><input type="checkbox" name="notify_skip_empty" value="1"%s> %s</label></td></tr>', esc_html__( 'Empty summaries', 'subscriber-sync-for-phplist' ), checked( $s['notify_skip_empty'], true, false ), esc_html__( 'Do not send a summary when there are no new subscribers', 'subscriber-sync-for-phplist' ) );
-		echo '<tr><th scope="row">' . esc_html__( 'Include', 'subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
-		printf( '<label><input type="radio" name="notify_include" value="subscribed"%s> %s</label><br>', checked( $s['notify_include'], 'subscribed', false ), esc_html__( 'Only successful subscriptions', 'subscriber-sync-for-phplist' ) );
-		printf( '<label><input type="radio" name="notify_include" value="all"%s> %s</label>', checked( $s['notify_include'], 'all', false ), esc_html__( 'Also addresses that had unsubscribed earlier and failed subscriptions', 'subscriber-sync-for-phplist' ) );
+		printf( '<tr><th scope="row">%s</th><td><label><input type="checkbox" name="notify_skip_empty" value="1"%s> %s</label></td></tr>', esc_html__( 'Empty summaries', 'onecoffee-subscriber-sync-for-phplist' ), checked( $s['notify_skip_empty'], true, false ), esc_html__( 'Do not send a summary when there are no new subscribers', 'onecoffee-subscriber-sync-for-phplist' ) );
+		echo '<tr><th scope="row">' . esc_html__( 'Include', 'onecoffee-subscriber-sync-for-phplist' ) . '</th><td><fieldset>';
+		printf( '<label><input type="radio" name="notify_include" value="subscribed"%s> %s</label><br>', checked( $s['notify_include'], 'subscribed', false ), esc_html__( 'Only successful subscriptions', 'onecoffee-subscriber-sync-for-phplist' ) );
+		printf( '<label><input type="radio" name="notify_include" value="all"%s> %s</label>', checked( $s['notify_include'], 'all', false ), esc_html__( 'Also addresses that had unsubscribed earlier and failed subscriptions', 'onecoffee-subscriber-sync-for-phplist' ) );
 		echo '</fieldset></td></tr></table>';
 		submit_button();
 		echo '</form>';
 
 		self::form_open( 'test_mail' );
-		echo '<p>' . esc_html__( 'Sends the saved template now, with the subscriptions since the last summary (nothing is marked as sent).', 'subscriber-sync-for-phplist' ) . '</p>';
-		submit_button( __( 'Send a test now', 'subscriber-sync-for-phplist' ), 'secondary', 'submit', false );
+		echo '<p>' . esc_html__( 'Sends the saved template now, with the subscriptions since the last summary (nothing is marked as sent).', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
+		submit_button( __( 'Send a test now', 'onecoffee-subscriber-sync-for-phplist' ), 'secondary', 'submit', false );
 		echo '</form>';
 	}
 
@@ -544,7 +544,7 @@ class WPSS_Admin {
 		list( $rows, $total ) = WPSS_Jobs::page( $status, $paged, $per_page );
 
 		echo '<ul class="subsubsub">';
-		$links = array( '<li><a href="' . esc_url( self::url( 'log' ) ) . '"' . ( '' === $status ? ' class="current"' : '' ) . '>' . esc_html__( 'All', 'subscriber-sync-for-phplist' ) . ' <span class="count">(' . (int) array_sum( $counts ) . ')</span></a>' );
+		$links = array( '<li><a href="' . esc_url( self::url( 'log' ) ) . '"' . ( '' === $status ? ' class="current"' : '' ) . '>' . esc_html__( 'All', 'onecoffee-subscriber-sync-for-phplist' ) . ' <span class="count">(' . (int) array_sum( $counts ) . ')</span></a>' );
 		foreach ( $counts as $st => $n ) {
 			if ( $n > 0 ) {
 				$links[] = '<li><a href="' . esc_url( self::url( 'log', array( 'status' => $st ) ) ) . '"' . ( $st === $status ? ' class="current"' : '' ) . '>' . esc_html( WPSS_Notifications::status_label( $st ) ) . ' <span class="count">(' . (int) $n . ')</span></a>';
@@ -554,35 +554,35 @@ class WPSS_Admin {
 
 		self::form_open( 'run' );
 		echo '<p style="float:right;margin:4px 0">';
-		submit_button( __( 'Process the queue now', 'subscriber-sync-for-phplist' ), 'secondary', 'submit', false );
+		submit_button( __( 'Process the queue now', 'onecoffee-subscriber-sync-for-phplist' ), 'secondary', 'submit', false );
 		echo '</p></form>';
 
 		echo '<table class="widefat striped" style="clear:both"><thead><tr>'
-			. '<th>' . esc_html__( 'Date', 'subscriber-sync-for-phplist' ) . '</th>'
-			. '<th>' . esc_html__( 'User', 'subscriber-sync-for-phplist' ) . '</th>'
-			. '<th>' . esc_html__( 'E-mail', 'subscriber-sync-for-phplist' ) . '</th>'
-			. '<th>' . esc_html__( 'Status', 'subscriber-sync-for-phplist' ) . '</th>'
-			. '<th>' . esc_html__( 'Attempts', 'subscriber-sync-for-phplist' ) . '</th>'
-			. '<th>' . esc_html__( 'Notes', 'subscriber-sync-for-phplist' ) . '</th>'
+			. '<th>' . esc_html__( 'Date', 'onecoffee-subscriber-sync-for-phplist' ) . '</th>'
+			. '<th>' . esc_html__( 'User', 'onecoffee-subscriber-sync-for-phplist' ) . '</th>'
+			. '<th>' . esc_html__( 'E-mail', 'onecoffee-subscriber-sync-for-phplist' ) . '</th>'
+			. '<th>' . esc_html__( 'Status', 'onecoffee-subscriber-sync-for-phplist' ) . '</th>'
+			. '<th>' . esc_html__( 'Attempts', 'onecoffee-subscriber-sync-for-phplist' ) . '</th>'
+			. '<th>' . esc_html__( 'Notes', 'onecoffee-subscriber-sync-for-phplist' ) . '</th>'
 			. '<th></th></tr></thead><tbody>';
 		if ( ! $rows ) {
-			echo '<tr><td colspan="7">' . esc_html__( 'Nothing here yet.', 'subscriber-sync-for-phplist' ) . '</td></tr>';
+			echo '<tr><td colspan="7">' . esc_html__( 'Nothing here yet.', 'onecoffee-subscriber-sync-for-phplist' ) . '</td></tr>';
 		}
 		$fmt = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
 		foreach ( $rows as $r ) {
 			$user  = $r['user_id'] ? get_userdata( (int) $r['user_id'] ) : false;
-			$who   = $user ? '<a href="' . esc_url( get_edit_user_link( $user->ID ) ) . '">' . esc_html( $user->user_login ) . '</a>' : '<em>' . esc_html__( 'deleted', 'subscriber-sync-for-phplist' ) . '</em>';
+			$who   = $user ? '<a href="' . esc_url( get_edit_user_link( $user->ID ) ) . '">' . esc_html( $user->user_login ) . '</a>' : '<em>' . esc_html__( 'deleted', 'onecoffee-subscriber-sync-for-phplist' ) . '</em>';
 			$notes = (string) $r['last_error'];
 			if ( 'pending' === $r['status'] && (int) $r['attempts'] > 0 ) {
 				/* translators: %s: date and time */
-				$notes .= ( '' !== $notes ? ' — ' : '' ) . sprintf( __( 'next attempt %s', 'subscriber-sync-for-phplist' ), wp_date( $fmt, strtotime( $r['next_attempt'] . ' UTC' ) ) );
+				$notes .= ( '' !== $notes ? ' — ' : '' ) . sprintf( __( 'next attempt %s', 'onecoffee-subscriber-sync-for-phplist' ), wp_date( $fmt, strtotime( $r['next_attempt'] . ' UTC' ) ) );
 			}
 			$retry = '';
 			if ( in_array( $r['status'], array( 'failed', 'skipped' ), true ) ) {
 				ob_start();
 				self::form_open( 'retry' );
 				echo '<input type="hidden" name="job" value="' . (int) $r['id'] . '">';
-				submit_button( __( 'Retry', 'subscriber-sync-for-phplist' ), 'small', 'submit', false );
+				submit_button( __( 'Retry', 'onecoffee-subscriber-sync-for-phplist' ), 'small', 'submit', false );
 				echo '</form>';
 				$retry = ob_get_clean();
 			}
@@ -609,6 +609,6 @@ class WPSS_Admin {
 				)
 			) . '</div></div>';
 		}
-		echo '<p class="description">' . esc_html__( 'Failed requests are retried automatically after 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours. "Retry" evaluates the rules again (useful after changing the consent rule or the roles).', 'subscriber-sync-for-phplist' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Failed requests are retried automatically after 1 minute, 5 minutes, 30 minutes, 2 hours and 12 hours. "Retry" evaluates the rules again (useful after changing the consent rule or the roles).', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
 	}
 }

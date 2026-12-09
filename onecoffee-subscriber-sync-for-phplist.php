@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       Subscriber Sync for phpList
+ * Plugin Name:       OneCoffee Subscriber Sync for phpList
  * Plugin URI:        https://github.com/albertosantambrogio/subscriber-sync-for-phplist
  * Description:       Subscribes new WordPress users to a phpList list through a signed endpoint, with optional notification digests.
  * Version:           0.1.0
@@ -9,10 +9,10 @@
  * Author:            Alberto Santambrogio
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       subscriber-sync-for-phplist
+ * Text Domain:       onecoffee-subscriber-sync-for-phplist
  * Domain Path:       /languages
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;

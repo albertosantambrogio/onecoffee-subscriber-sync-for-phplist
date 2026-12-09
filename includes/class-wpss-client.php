@@ -3,7 +3,7 @@
  * HTTP client for the phpList endpoint (protocol v1, see the phpList plugin's
  * docs/PROTOCOL.md).
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -30,7 +30,7 @@ class WPSS_Client {
 		$key_id = WPSS_Settings::get( 'key_id' );
 		$secret = WPSS_Settings::secret();
 		if ( '' === $url || '' === $key_id || '' === $secret ) {
-			return self::result( 'fail', 0, array(), __( 'The connection is not configured.', 'subscriber-sync-for-phplist' ) );
+			return self::result( 'fail', 0, array(), __( 'The connection is not configured.', 'onecoffee-subscriber-sync-for-phplist' ) );
 		}
 		$ts       = (string) time();
 		$response = wp_remote_post(
@@ -45,7 +45,7 @@ class WPSS_Client {
 					'X-WPSS-Signature' => hash_hmac( 'sha256', $ts . "\n" . $raw, $secret ),
 				),
 				'body'        => $raw,
-				'user-agent'  => 'SubscriberSyncForPhpList/' . WPSS_VERSION . '; ' . home_url( '/' ),
+				'user-agent'  => 'OneCoffeeSubscriberSyncForPhpList/' . WPSS_VERSION . '; ' . home_url( '/' ),
 			)
 		);
 		if ( is_wp_error( $response ) ) {
@@ -72,7 +72,7 @@ class WPSS_Client {
 		}
 		if ( $code >= 200 && $code < 300 ) {
 			// 2xx without a JSON status: probably not our endpoint (a login page, a proxy).
-			return self::result( 'fail', $code, $body, __( 'Unexpected answer: is the endpoint URL right?', 'subscriber-sync-for-phplist' ) );
+			return self::result( 'fail', $code, $body, __( 'Unexpected answer: is the endpoint URL right?', 'onecoffee-subscriber-sync-for-phplist' ) );
 		}
 
 		return self::result( 'fail', $code, $body, $msg ? $msg : sprintf( 'HTTP %d', $code ) );

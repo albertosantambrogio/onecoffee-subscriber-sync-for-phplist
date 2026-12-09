@@ -3,7 +3,7 @@
  * Notification e-mails to the site owner: one per subscription or a
  * daily/weekly/monthly digest, with the [wpss_new_subscribers] shortcode.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -228,7 +228,7 @@ class WPSS_Notifications {
 		}
 
 		if ( ! $rows ) {
-			return '<p><em>' . esc_html__( 'No new subscribers in this period.', 'subscriber-sync-for-phplist' ) . '</em></p>';
+			return '<p><em>' . esc_html__( 'No new subscribers in this period.', 'onecoffee-subscriber-sync-for-phplist' ) . '</em></p>';
 		}
 
 		$th   = 'style="text-align:left;padding:6px 10px;border-bottom:2px solid #c3c4c7;background:#f6f7f7"';
@@ -260,14 +260,14 @@ class WPSS_Notifications {
 	 */
 	public static function column_label( $col ) {
 		$labels = array(
-			'date'         => __( 'Date', 'subscriber-sync-for-phplist' ),
-			'email'        => __( 'E-mail', 'subscriber-sync-for-phplist' ),
-			'user_login'   => __( 'Username', 'subscriber-sync-for-phplist' ),
-			'display_name' => __( 'Name', 'subscriber-sync-for-phplist' ),
-			'first_name'   => __( 'First name', 'subscriber-sync-for-phplist' ),
-			'last_name'    => __( 'Last name', 'subscriber-sync-for-phplist' ),
-			'role'         => __( 'Role', 'subscriber-sync-for-phplist' ),
-			'status'       => __( 'Status', 'subscriber-sync-for-phplist' ),
+			'date'         => __( 'Date', 'onecoffee-subscriber-sync-for-phplist' ),
+			'email'        => __( 'E-mail', 'onecoffee-subscriber-sync-for-phplist' ),
+			'user_login'   => __( 'Username', 'onecoffee-subscriber-sync-for-phplist' ),
+			'display_name' => __( 'Name', 'onecoffee-subscriber-sync-for-phplist' ),
+			'first_name'   => __( 'First name', 'onecoffee-subscriber-sync-for-phplist' ),
+			'last_name'    => __( 'Last name', 'onecoffee-subscriber-sync-for-phplist' ),
+			'role'         => __( 'Role', 'onecoffee-subscriber-sync-for-phplist' ),
+			'status'       => __( 'Status', 'onecoffee-subscriber-sync-for-phplist' ),
 		);
 		if ( isset( $labels[ $col ] ) ) {
 			return $labels[ $col ];
@@ -284,12 +284,12 @@ class WPSS_Notifications {
 	 */
 	public static function status_label( $status ) {
 		$labels = array(
-			'pending'     => __( 'Pending', 'subscriber-sync-for-phplist' ),
-			'running'     => __( 'Running', 'subscriber-sync-for-phplist' ),
-			'subscribed'  => __( 'Subscribed', 'subscriber-sync-for-phplist' ),
-			'blacklisted' => __( 'Unsubscribed earlier', 'subscriber-sync-for-phplist' ),
-			'skipped'     => __( 'Skipped', 'subscriber-sync-for-phplist' ),
-			'failed'      => __( 'Failed', 'subscriber-sync-for-phplist' ),
+			'pending'     => __( 'Pending', 'onecoffee-subscriber-sync-for-phplist' ),
+			'running'     => __( 'Running', 'onecoffee-subscriber-sync-for-phplist' ),
+			'subscribed'  => __( 'Subscribed', 'onecoffee-subscriber-sync-for-phplist' ),
+			'blacklisted' => __( 'Unsubscribed earlier', 'onecoffee-subscriber-sync-for-phplist' ),
+			'skipped'     => __( 'Skipped', 'onecoffee-subscriber-sync-for-phplist' ),
+			'failed'      => __( 'Failed', 'onecoffee-subscriber-sync-for-phplist' ),
 		);
 
 		return isset( $labels[ $status ] ) ? $labels[ $status ] : $status;

@@ -3,7 +3,7 @@
  * The jobs table: one row per user to subscribe, used as queue, log and
  * source of the notification digests.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -2,7 +2,7 @@
 /**
  * WordPress privacy tools: exporter, eraser and suggested policy text.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -28,8 +28,8 @@ class WPSS_Privacy {
 	 * @return array
 	 */
 	public static function register_exporter( $exporters ) {
-		$exporters['subscriber-sync-for-phplist'] = array(
-			'exporter_friendly_name' => __( 'phpList synchronisation log', 'subscriber-sync-for-phplist' ),
+		$exporters['onecoffee-subscriber-sync-for-phplist'] = array(
+			'exporter_friendly_name' => __( 'phpList synchronisation log', 'onecoffee-subscriber-sync-for-phplist' ),
 			'callback'               => array( __CLASS__, 'export' ),
 		);
 
@@ -43,8 +43,8 @@ class WPSS_Privacy {
 	 * @return array
 	 */
 	public static function register_eraser( $erasers ) {
-		$erasers['subscriber-sync-for-phplist'] = array(
-			'eraser_friendly_name' => __( 'phpList synchronisation log', 'subscriber-sync-for-phplist' ),
+		$erasers['onecoffee-subscriber-sync-for-phplist'] = array(
+			'eraser_friendly_name' => __( 'phpList synchronisation log', 'onecoffee-subscriber-sync-for-phplist' ),
 			'callback'             => array( __CLASS__, 'erase' ),
 		);
 
@@ -62,19 +62,19 @@ class WPSS_Privacy {
 		foreach ( WPSS_Jobs::by_email( $email ) as $row ) {
 			$data[] = array(
 				'group_id'    => 'wpss-jobs',
-				'group_label' => __( 'phpList synchronisation', 'subscriber-sync-for-phplist' ),
+				'group_label' => __( 'phpList synchronisation', 'onecoffee-subscriber-sync-for-phplist' ),
 				'item_id'     => 'wpss-job-' . $row['id'],
 				'data'        => array(
 					array(
-						'name'  => __( 'E-mail', 'subscriber-sync-for-phplist' ),
+						'name'  => __( 'E-mail', 'onecoffee-subscriber-sync-for-phplist' ),
 						'value' => $row['email'],
 					),
 					array(
-						'name'  => __( 'Status', 'subscriber-sync-for-phplist' ),
+						'name'  => __( 'Status', 'onecoffee-subscriber-sync-for-phplist' ),
 						'value' => WPSS_Notifications::status_label( $row['status'] ),
 					),
 					array(
-						'name'  => __( 'Date', 'subscriber-sync-for-phplist' ),
+						'name'  => __( 'Date', 'onecoffee-subscriber-sync-for-phplist' ),
 						'value' => $row['completed_at'] ? $row['completed_at'] : $row['created_at'],
 					),
 				),
@@ -100,7 +100,7 @@ class WPSS_Privacy {
 		return array(
 			'items_removed'  => $n > 0,
 			'items_retained' => false,
-			'messages'       => $n > 0 ? array( __( 'The phpList subscription, if any, must be removed in phpList.', 'subscriber-sync-for-phplist' ) ) : array(),
+			'messages'       => $n > 0 ? array( __( 'The phpList subscription, if any, must be removed in phpList.', 'onecoffee-subscriber-sync-for-phplist' ) ) : array(),
 			'done'           => true,
 		);
 	}
@@ -112,7 +112,7 @@ class WPSS_Privacy {
 		if ( ! function_exists( 'wp_add_privacy_policy_content' ) ) {
 			return;
 		}
-		$text = '<p>' . __( 'When you create an account on this site, your e-mail address and, depending on the configuration, other profile data (such as first and last name) are sent to our phpList newsletter system to subscribe you to our mailing list. You can unsubscribe at any time using the link included in every message.', 'subscriber-sync-for-phplist' ) . '</p>';
-		wp_add_privacy_policy_content( 'Subscriber Sync for phpList', wp_kses_post( $text ) );
+		$text = '<p>' . __( 'When you create an account on this site, your e-mail address and, depending on the configuration, other profile data (such as first and last name) are sent to our phpList newsletter system to subscribe you to our mailing list. You can unsubscribe at any time using the link included in every message.', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>';
+		wp_add_privacy_policy_content( 'OneCoffee Subscriber Sync for phpList', wp_kses_post( $text ) );
 	}
 }

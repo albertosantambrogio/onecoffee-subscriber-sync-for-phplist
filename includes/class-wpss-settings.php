@@ -2,7 +2,7 @@
 /**
  * Settings storage: one option array plus a few internal options.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -121,7 +121,7 @@ class WPSS_Settings {
 	 */
 	public static function default_subject() {
 		/* translators: placeholders are replaced when the e-mail is sent; keep them as they are. */
-		return __( '[{site_name}] New subscribers: {count}', 'subscriber-sync-for-phplist' );
+		return __( '[{site_name}] New subscribers: {count}', 'onecoffee-subscriber-sync-for-phplist' );
 	}
 
 	/**
@@ -130,7 +130,7 @@ class WPSS_Settings {
 	 * @return string
 	 */
 	public static function default_body() {
-		return '<p>' . __( 'New users subscribed to the phpList list ({period}):', 'subscriber-sync-for-phplist' ) . '</p>' . "\n\n"
+		return '<p>' . __( 'New users subscribed to the phpList list ({period}):', 'onecoffee-subscriber-sync-for-phplist' ) . '</p>' . "\n\n"
 			. '[wpss_new_subscribers columns="date,email,first_name,last_name"]';
 	}
 }

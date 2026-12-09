@@ -2,7 +2,7 @@
 /**
  * Wiring: activation, cron schedules, upgrades.
  *
- * @package SubscriberSyncForPhpList
+ * @package OneCoffeeSubscriberSyncForPhpList
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -31,7 +31,7 @@ class WPSS_Plugin {
 	 * Translations, schema upgrades and self-healing of cron events.
 	 */
 	public static function init() {
-		load_plugin_textdomain( 'subscriber-sync-for-phplist', false, dirname( plugin_basename( WPSS_FILE ) ) . '/languages' );
+		load_plugin_textdomain( 'onecoffee-subscriber-sync-for-phplist', false, dirname( plugin_basename( WPSS_FILE ) ) . '/languages' );
 		if ( (int) get_option( 'wpss_db_version' ) < WPSS_DB_VERSION ) {
 			WPSS_Jobs::install();
 		}
@@ -47,7 +47,7 @@ class WPSS_Plugin {
 	public static function schedules( $schedules ) {
 		$schedules['wpss_five_minutes'] = array(
 			'interval' => 5 * MINUTE_IN_SECONDS,
-			'display'  => __( 'Every five minutes (phpList Sync)', 'subscriber-sync-for-phplist' ),
+			'display'  => __( 'Every five minutes (phpList Sync)', 'onecoffee-subscriber-sync-for-phplist' ),
 		);
 
 		return $schedules;

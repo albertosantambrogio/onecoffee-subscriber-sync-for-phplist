@@ -1,4 +1,4 @@
-# Subscriber Sync for phpList — design
+# OneCoffee Subscriber Sync for phpList — design
 
 Status: implemented in 0.1.0 (except where marked *not in scope*).
 

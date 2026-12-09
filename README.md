@@ -1,4 +1,4 @@
-# Subscriber Sync for phpList
+# OneCoffee Subscriber Sync for phpList
 
 WordPress plugin that subscribes new WordPress users to a phpList list
 (public or private) and can e-mail the site owner a digest of new subscribers.
@@ -13,7 +13,7 @@ WordPress plugin that subscribes new WordPress users to a phpList list
 ## Layout
 
 ```
-subscriber-sync-for-phplist.php   bootstrap
+onecoffee-subscriber-sync-for-phplist.php   bootstrap
 includes/                         classes (settings, jobs table, client, queue,
                                   notifications, privacy, admin screens)
 uninstall.php                     drops the table and the options

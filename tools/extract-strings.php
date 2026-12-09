@@ -1,6 +1,6 @@
 <?php
-// Minimal gettext extractor for the plugin (text domain subscriber-sync-for-phplist). Outputs JSON.
-$dir = $argv[1]; $domain = 'subscriber-sync-for-phplist';
+// Minimal gettext extractor for the plugin (text domain onecoffee-subscriber-sync-for-phplist). Outputs JSON.
+$dir = $argv[1]; $domain = 'onecoffee-subscriber-sync-for-phplist';
 $fns = array('__'=>1,'_e'=>1,'esc_html__'=>1,'esc_html_e'=>1,'esc_attr__'=>1,'esc_attr_e'=>1,'_n'=>2,'_x'=>1);
 $out = array();
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir));
